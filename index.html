@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>설교 업그레이드</title>
+<style>
+:root{--bg:#0f2a22;--card:#16382d;--ink:#f3efe3;--mut:#b9c7bd;--gold:#d9b45a;--line:#2d5646}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.7;font-size:var(--fs,17px)}
+a{color:var(--gold)}header{padding:28px 18px 14px;text-align:center}
+h1{font-family:"Noto Serif KR",serif;color:var(--gold);margin:0;font-size:2em}.sub{color:var(--mut);margin:6px 0 0}
+nav{position:sticky;top:0;z-index:5;background:#0b1f19;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;align-items:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:99px;background:var(--card);font-size:.9em}
+nav .fs{margin-left:auto;display:flex;gap:4px}nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:10px 14px 80px}section{margin:28px 0}h2{color:var(--gold);font-family:"Noto Serif KR",serif;border-bottom:1px solid var(--line);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{background:#0b1f19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;width:100%}
+.btn{background:var(--gold);color:#1b1b1b;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}.tab.on{background:var(--gold);color:#1b1b1b;font-weight:700}
+.tag{display:inline-block;background:#0b1f19;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:.78em;color:var(--mut);margin-right:4px}
+.anchor{border-color:var(--gold)}details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.step{border-left:3px solid var(--gold);padding:4px 12px;margin:10px 0;background:#0b1f19;border-radius:0 10px 10px 0}.step b{color:var(--gold)}
+ul{padding-left:20px;margin:4px 0}small,.mut{color:var(--mut)}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:.9em}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.warn{border-color:#a5693a;background:#2a2118}.hide{display:none}
+</style></head><body>
+<header><h1>설교 업그레이드</h1><p class="sub">12그룹 · 48명 목회자의 설교를 분석해 정진 목사의 설교에 보태는 연구실</p>
+<p class="sub" id="stamp"></p></header>
+<nav><a href="#genbox">설교틀 만들기</a><a href="#groups">그룹별 분석</a><a href="#upgrade">정진 목사 업그레이드</a><a href="#week">이번 주 영상</a><a href="#about">안내</a>
+<span class="fs"><button onclick="fs(-1)">가-</button><button onclick="fs(1)">가+</button></span></nav>
+<main>
+<section id="genbox"><h2>1. 성경 본문을 넣으면 설교틀이 나옵니다</h2>
+<div class="card"><div class="row"><div style="flex:1 1 220px"><label>성경 본문</label><input id="passage" placeholder="예) 요한복음 13:1-17"></div>
+<div style="flex:2 1 260px"><label>본문 요지 한 문장 (선택)</label><input id="gist" placeholder="예) 예수님은 대야와 수건으로 사랑을 보이셨다"></div></div>
+<div class="row" style="margin-top:8px"><div style="flex:1 1 220px"><label>방식</label><select id="mode"><option value="one">한 분의 형식으로</option><option value="group">한 소그룹 4명 비교</option><option value="mix">12명 장점을 모은 합본 (제안)</option></select></div>
+<div style="flex:2 1 260px" id="pickwrap"><label>목사님 / 소그룹</label><select id="pick"></select></div></div>
+<p style="margin:10px 0 0"><button class="btn" onclick="gen()">설교틀 만들기</button> <button class="btn ghost" onclick="copyOut()">복사</button></p>
+<p class="mut"><small>실제 설교문을 베끼는 것이 아니라, 각 목사님의 설교 전개 순서(형식)를 본문에 맞춰 빈칸으로 안내합니다. 내용은 목사님이 말씀 앞에서 직접 채우세요.</small></p></div>
+<div id="out"></div></section>
+
+<section id="groups"><h2>2. 그룹별 분석 (4 대그룹 · 12 소그룹 · 48명)</h2><div class="tabs" id="bigtabs"></div><div class="tabs" id="grptabs"></div><div id="grpbody"></div></section>
+
+<section id="upgrade"><h2>3. 정진 목사 설교 업그레이드 연구</h2><div id="upbody"></div></section>
+
+<section id="week"><h2>4. 이번 주 영상과 링크</h2>
+<div class="card"><p>기준일 <b id="wk1"></b>. 지난 주일(<b id="wk2"></b>) 영상을 최신으로 삼습니다. 이번 주일 영상은 보통 이틀 뒤에 올라오므로 <b>화요일쯤</b> 다음 주 영상과 제목을 갱신합니다.</p>
+<p class="mut"><small>각 교회 채널 링크를 걸어 두었습니다. 갱신은 목사님이 "업데이트"라고 말씀하실 때 합니다.</small></p></div>
+<div id="weektable"></div></section>
+
+<section id="about"><h2>안내</h2><div class="card warn"><ul>
+<li>분석은 유튜브 자동 자막과 영상 정보를 표본으로 읽은 것입니다. 자막이 부정확해 인명, 장절은 확인이 필요합니다. 항목마다 notes에 표시했습니다.</li>
+<li>조회수 탑3는 유튜브 인기순 목록 기준이고 수치는 반올림된 값이 많습니다.</li>
+<li>영어 설교는 한국어로 번역·요약했습니다.</li>
+<li>전병욱 목사는 2010년 성 문제로 삼일교회를 사임한 이력이 있어 형식만 참고하고 인용이나 모델화에는 주의합니다.</li>
+<li>이 사이트는 링크를 아는 분만 보는 연구용입니다(검색 제외).</li></ul></div></section>
+</main>
+<script src="data.js"></script>
+<script>
+const D=window.DATA,P=D.pastors,$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let fsz=17;function fs(d){fsz=Math.max(14,Math.min(24,fsz+d*1.5));document.body.style.setProperty('--fs',fsz+'px')}
+$('stamp').textContent='자료 기준일 '+D.updated+' · 지난 주일 '+D.lastSunday;$('wk1').textContent=D.updated;$('wk2').textContent=D.lastSunday;
+const fmt=n=>n>=1e4?(n/1e4).toFixed(1).replace('.0','')+'만':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'천':String(n||0);
+// pick options
+function fillPick(){const m=$('mode').value,s=$('pick');s.innerHTML='';$('pickwrap').classList.toggle('hide',m==='mix');
+ if(m==='one'){Object.keys(D.grp).forEach(g=>{const og=document.createElement('optgroup');og.label=D.grp[g];P.filter(p=>p.group===g).forEach(p=>{const o=document.createElement('option');o.value=p.slug;o.textContent=p.name+' ('+p.church+')';og.appendChild(o)});s.appendChild(og)})}
+ else if(m==='group'){Object.keys(D.grp).forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g+' '+D.grp[g];s.appendChild(o)})}}
+$('mode').onchange=fillPick;fillPick();
+function fill(t){const ps=$('passage').value.trim()||'(성경 본문)',gi=$('gist').value.trim()||'(본문이 말하는 핵심 한 문장)';return String(t).split('{본문}').join(ps).split('{요지}').join(gi)}
+function tpl(p){const tot=(p.template||[]).reduce((a,s)=>a+(+s.minutes||0),0);return '<div class="card'+(p.role==='기준'?' anchor':'')+'"><h3 style="margin:0;color:var(--gold)">'+esc(p.name)+' <small class="mut">'+esc(p.church)+'</small></h3><p class="mut" style="margin:2px 0 8px"><small>'+esc((p.profile||{}).style)+' · 약 '+tot+'분 구성</small></p>'+(p.template||[]).map((s,i)=>'<div class="step"><b>'+(i+1)+'. '+esc(s.step)+'</b> <small class="mut">'+esc(s.minutes)+'분</small><br>'+esc(fill(s.prompt))+'</div>').join('')+'</div>'}
+const MIX=[['도입: 한 가지 질문으로 문 열기','박광리·김병삼 방식. 청중이 "나 얘기네" 하는 질문 한 줄로 {본문} 앞에 서게 한다.',3],
+['본문 읽기와 배경','김운성·화종부 방식. {본문}을 천천히 읽고 앞뒤 맥락과 반복되는 낱말을 짚는다.',5],
+['한 문장 요지','켈러·앤디 스탠리 방식. 오늘 말씀을 한 문장으로: {요지}. 설교 내내 이 문장으로 돌아온다.',2],
+['대지 두세 개로 풀기','최병락·이찬수 방식. 본문이 말하는 순서대로 두세 대지. 각 대지마다 짧은 이야기 하나.',12],
+['이웃 이야기 하나 (정진 목사 고유)','착한이웃교회의 간식 나눔, 이웃 섬김 현장 이야기를 1인칭으로 짧게. {요지}가 삶에서 일어난 장면.',4],
+['적용: 이번 주 한 가지','앤디 스탠리·고상섭 방식. 이번 주에 할 수 있는 작은 한 가지로 좁힌다.',3],
+['복음으로 돌아오기','켈러·조영민 방식. 못 한 사람도 서는 자리는 그리스도의 은혜임을 {본문}에서 다시 보인다.',2],
+['결단 기도와 짧은 따라 말하기','김병삼·신재웅 방식. 한두 문장, 짧고 운율 있게. 같이 소리 내어 따라 말한다.',2]];
+function gen(){const m=$('mode').value,v=$('pick').value;let h='';
+ if(m==='one'){const p=P.find(x=>x.slug===v);h=tpl(p)}
+ else if(m==='group'){h='<h3>'+esc(D.grp[v])+'</h3><div class="g2">'+P.filter(p=>p.group===v).map(tpl).join('')+'</div>'}
+ else{h='<div class="card anchor"><h3 style="margin:0;color:var(--gold)">12명 장점 합본 (제안)</h3><p class="mut"><small>분석 결과를 모아 제가 짠 제안형입니다. 순서는 바꿔도 됩니다.</small></p>'+MIX.map((s,i)=>'<div class="step"><b>'+(i+1)+'. '+esc(s[0])+'</b> <small class="mut">'+s[2]+'분</small><br>'+esc(fill(s[1]))+'</div>').join('')+'</div>'}
+ $('out').innerHTML=h;$('out').scrollIntoView({behavior:'smooth'})}
+function copyOut(){const t=$('out').innerText;navigator.clipboard&&navigator.clipboard.writeText(t)}
+// groups
+let bg='A',gg='A1';
+function drawTabs(){$('bigtabs').innerHTML=Object.keys(D.bigNames).map(b=>'<button class="tab'+(b===bg?' on':'')+'" onclick="setBig(\''+b+'\')">'+esc(D.bigNames[b])+'</button>').join('');
+ $('grptabs').innerHTML=Object.keys(D.grp).filter(g=>g[0]===bg).map(g=>'<button class="tab'+(g===gg?' on':'')+'" onclick="setGrp(\''+g+'\')">'+esc(D.grp[g])+'</button>').join('');
+ $('grpbody').innerHTML=P.filter(p=>p.group===gg).map(pcard).join('')}
+function setBig(b){bg=b;gg=Object.keys(D.grp).find(g=>g[0]===b);drawTabs()}function setGrp(g){gg=g;drawTabs()}
+const li=a=>'<ul>'+(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function pcard(p){const pr=p.profile||{};
+ return '<div class="card'+(p.role==='기준'?' anchor':'')+'"><h3 style="margin:0;color:var(--gold)">'+esc(p.name)+' <small class="mut">'+esc(p.church)+'</small></h3>'
+ +'<p><span class="tag">'+esc(p.role)+'</span><a href="'+esc(p.youtubeChannelUrl)+'" target="_blank" rel="noopener">유튜브 채널</a></p>'
+ +(p.notes?'<p class="mut"><small>'+esc(p.notes)+'</small></p>':'')
+ +'<p><b>스타일</b> '+esc(pr.style)+'</p><div class="g2"><div><b>말투</b> '+esc(pr.tone)+'</div><div><b>분량</b> '+esc(pr.length)+'</div><div><b>본문 다루기</b> '+esc(pr.textUse)+'</div><div><b>예화</b> '+esc(pr.illustration)+'</div><div><b>적용</b> '+esc(pr.application)+'</div></div>'
+ +'<p><b>고유 기법</b></p>'+li(pr.signature)
+ +'<div class="g2"><div><b>강점</b>'+li(p.strengths)+'</div><div><b>약점</b>'+li(p.weaknesses)+'</div><div><b>보완할 점</b>'+li(p.supplements)+'</div><div><b>정진 목사가 배울 점</b>'+li(p.forJungJin)+'</div></div>'
+ +'<details><summary>최근 3편 분석</summary>'+(p.recent||[]).map(r=>'<div class="step"><b><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.titleKo||r.title)+'</a></b><br><small class="mut">'+esc(r.date)+' · '+esc(r.passage)+' · 조회 '+fmt(r.views)+' · 자막 '+(r.transcriptStatus==='ok'?'확보':'없음')+'</small><br>'+esc(r.summary)+'<br><small><b>구조</b> '+esc(r.structure)+'<br><b>도입</b> '+esc(r.opening)+' / <b>마무리</b> '+esc(r.closing)+'</small>'+(r.notes?'<br><small class="mut">'+esc(r.notes)+'</small>':'')+'</div>').join('')+'</details>'
+ +'<details><summary>조회수 탑3</summary><ol>'+(p.top3||[]).map(t=>'<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.titleKo||t.title)+'</a> <small class="mut">'+fmt(t.views)+' · '+esc(t.published)+' · '+esc(t.why)+'</small></li>').join('')+'</ol></details>'
+ +'<details><summary>이 형식의 설교틀 (예: 요 13:15)</summary><p>'+esc(p.sample)+'</p></details></div>'}
+drawTabs();
+// upgrade
+const jj=P.find(p=>p.slug==='jung-jin');
+$('upbody').innerHTML='<div class="card anchor"><h3 style="margin:0;color:var(--gold)">지금의 정진 목사 설교 (최근 3편 분석)</h3><div class="g2"><div><b>강점</b>'+li(jj.strengths)+'</div><div><b>약점</b>'+li(jj.weaknesses)+'</div><div><b>보완할 점</b>'+li(jj.supplements)+'</div><div><b>스스로 성장시킬 점</b>'+li(jj.forJungJin)+'</div></div></div>'
++'<h3>12 소그룹에서 가져올 한 가지씩</h3>'+Object.keys(D.grp).filter(g=>g!=='D3').map(g=>{const a=P.find(p=>p.group===g&&p.role==='기준');return '<div class="card"><b>'+esc(D.grp[g])+'</b>'+li((a.forJungJin||[]).slice(0,2))+'</div>'}).join('')
++'<h3>비슷한 목사님들이 공통으로 말하는 보완점</h3><div class="card">'+li((function(){const c={};P.forEach(p=>(p.supplements||[]).slice(0,1).forEach(s=>c[s]=1));return Object.keys(c).slice(0,12)})())+'</div>';
+// week
+$('weektable').innerHTML='<div class="card" style="overflow:auto"><table><tr><th>목사</th><th>지난 주일 설교</th><th>다음 주 (화요일 확인)</th><th>채널</th></tr>'+P.map(p=>{const r=(p.recent||[])[0]||{};return '<tr><td>'+esc(p.name)+'<br><small class="mut">'+esc(p.church)+'</small></td><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc((r.titleKo||r.title||'').slice(0,60))+'</a><br><small class="mut">'+esc(r.date)+'</small></td><td><small class="mut">화요일 갱신</small></td><td><a href="'+esc(p.youtubeChannelUrl)+'/videos" target="_blank" rel="noopener">채널</a></td></tr>'}).join('')+'</table></div>';
+</script></body></html>
